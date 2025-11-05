@@ -1,36 +1,42 @@
 package com.example.demo;
 
-import java.io.IOException;
-import java.util.ArrayList;
+import com.example.demo.views.*;
 
-import com.example.demo.util.ScreenUtil;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+import javax.swing.*;
+import java.awt.*;
 
-public class HelloApplication extends Application {
-    @Override
-    public void start(Stage stage) throws IOException {
-
-        ArrayList<Double> dimensions = new ScreenUtil().getScreenDimensions(0.8, 0.9);
-        double windowWidth = dimensions.get(0);
-        double windowHeight = dimensions.get(1);
-
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                HelloApplication.class.getResource("views/loginPage-view.fxml")
-        );
-        Scene scene = new Scene(fxmlLoader.load(), windowWidth, windowHeight);
-
-        // Configura o título e as dimensões da janela
-        stage.setTitle("Banco CVETTI");
-        stage.setScene(scene);
-        stage.setWidth(windowWidth);
-        stage.setHeight(windowHeight);
-        stage.show();
-    }
+public class HelloApplication {
 
     public static void main(String[] args) {
-        launch();
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Banco CVETTI");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+            CardLayout cardLayout = new CardLayout();
+            JPanel mainPanel = new JPanel(cardLayout);
+
+            LoginPage loginPage = new LoginPage(mainPanel, cardLayout);
+            CreateAccountPage createAccountPage = new CreateAccountPage(mainPanel, cardLayout);
+            MainPage mainPage = new MainPage(mainPanel, cardLayout);
+            AccountDisplayPage accountDisplayPage = new AccountDisplayPage(mainPanel, cardLayout);
+            DepositPage depositPage = new DepositPage(mainPanel, cardLayout);
+
+            // Placeholder panels
+            JPanel withdrawPage = new JPanel();
+            withdrawPage.add(new JLabel("Withdraw Page"));
+
+
+            mainPanel.add(loginPage, "login");
+            mainPanel.add(createAccountPage, "createAccount");
+            mainPanel.add(mainPage, "main");
+            mainPanel.add(accountDisplayPage, "account");
+            mainPanel.add(depositPage, "deposit");
+            mainPanel.add(withdrawPage, "withdraw");
+
+            frame.add(mainPanel);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
     }
 }
